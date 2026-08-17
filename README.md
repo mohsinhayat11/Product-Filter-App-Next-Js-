@@ -1,36 +1,265 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Product List UI with Filtering
 
-## Getting Started
+A modern and responsive product listing interface built with **Next.js**. The application displays products from a local JSON data source and provides search, category filtering, and price sorting functionality with optimized rendering using React's `useMemo`.
 
-First, run the development server:
+## 🚀 Features
+
+* Display products from a local JSON file
+* Search products by name
+* Filter products by category
+* Sort products by price
+
+  * Default
+  * Low to High
+  * High to Low
+* Optimized filtering and sorting with `useMemo`
+* Reusable React components
+* Custom dropdown components
+* Stable and unique React keys
+* Empty-state handling when no products are found
+* Responsive design for desktop, tablet, and mobile
+* Modern product cards with hover effects
+* Clean and professional UI
+
+## 🛠️ Technologies Used
+
+* Next.js
+* React
+* JavaScript
+* CSS
+* JSON
+* React Hooks
+
+  * `useState`
+  * `useMemo`
+  * `useEffect`
+  * `useRef`
+
+## 📁 Project Structure
+
+```text
+product-filter-app/
+│
+├── app/
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+│
+├── components/
+│   ├── ProductCard.jsx
+│   ├── ProductFilters.jsx
+│   └── ProductList.jsx
+│
+├── data/
+│   └── product.json
+│
+├── public/
+│
+├── package.json
+└── README.md
+```
+
+## ⚡ Performance Optimization
+
+The application uses `useMemo` to avoid unnecessarily repeating filtering and sorting operations on every render.
+
+```jsx
+const filteredProducts = useMemo(() => {
+  let result = [...products];
+
+  // Search
+  // Category filtering
+  // Price sorting
+
+  return result;
+}, [search, category, sortOrder]);
+```
+
+The calculation only runs again when one of these values changes:
+
+* Search term
+* Selected category
+* Selected sorting option
+
+This helps keep the filtering and sorting logic efficient.
+
+## 🔍 Search
+
+Users can search for products by entering a product name.
+
+The search is:
+
+* Case-insensitive
+* Trimmed before filtering
+* Based on the product name
+
+Example:
+
+```text
+Search: headphones
+
+Result:
+Wireless Headphones
+```
+
+## 🗂️ Category Filtering
+
+Products can be filtered using the category dropdown.
+
+Available categories are generated dynamically from the JSON data.
+
+Example:
+
+```text
+All Categories
+Electronics
+Footwear
+Accessories
+Clothing
+```
+
+## 💰 Price Sorting
+
+Products can be sorted by price using:
+
+```text
+Default
+Price: Low to High
+Price: High to Low
+```
+
+The sorting logic uses JavaScript's numeric comparison:
+
+```jsx
+result.sort((a, b) => a.price - b.price);
+```
+
+and:
+
+```jsx
+result.sort((a, b) => b.price - a.price);
+```
+
+A copy of the products array is created before sorting to avoid mutating the original JSON data.
+
+## 🧩 Component Architecture
+
+### ProductCard
+
+Responsible for displaying an individual product.
+
+### ProductList
+
+Responsible for rendering the product collection and handling the empty state.
+
+### ProductFilters
+
+Responsible for the search input, category dropdown, and sorting controls.
+
+### Page
+
+Responsible for:
+
+* Application state
+* Search logic
+* Category filtering
+* Sorting
+* `useMemo` optimization
+* Connecting components together
+
+## 📱 Responsive Design
+
+The interface is designed to work across different screen sizes.
+
+### Desktop
+
+Products are displayed in a multi-column grid.
+
+### Tablet
+
+The grid automatically adjusts to fewer columns.
+
+### Mobile
+
+Products are displayed in a single-column or two-column layout depending on screen width, and filter controls adapt to smaller screens.
+
+## 📦 Installation
+
+Clone the repository and install dependencies:
+
+```bash
+npm install
+```
+
+## ▶️ Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application in your browser:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗️ Build for Production
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then start the production server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📊 Data Format
 
-## Deploy on Vercel
+Products are stored in:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+data/product.json
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each product follows this structure:
+
+```json
+{
+  "id": 1,
+  "name": "Wireless Headphones",
+  "category": "Electronics",
+  "price": 79.99,
+  "image": "image-url"
+}
+```
+
+The unique `id` is used as the React key when rendering product lists:
+
+```jsx
+key={product.id}
+```
+
+This provides stable and unique keys for efficient React rendering.
+
+## 🎯 Task Requirements Covered
+
+| Requirement             | Status |
+| ----------------------- | ------ |
+| Local JSON product data | ✅      |
+| Product listing         | ✅      |
+| Category filtering      | ✅      |
+| Product search          | ✅      |
+| Price sorting           | ✅      |
+| `useMemo` optimization  | ✅      |
+| Stable unique keys      | ✅      |
+| Responsive layout       | ✅      |
+| Clean filtering logic   | ✅      |
+| Professional UI         | ✅      |
+
+## 👨‍💻 Author
+
+**Mohsin Hayat**
+
+Built as a Next.js product listing and filtering task.
